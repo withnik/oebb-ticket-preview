@@ -7,7 +7,14 @@ pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
 
 export const TicketPreview = () => (
     <div className="mt-5 border border-gray-200 rounded-md overflow-hidden">
-        <Document file="/ticket.pdf">
+        <Document
+            file="/ticket.pdf"
+            error={
+                <p role="alert" className="p-6 text-[#222]">
+                    We could not load your ticket. Try downloading it instead.
+                </p>
+            }
+        >
             <Page pageNumber={1} width={520} />
         </Document>
     </div>

@@ -49,3 +49,20 @@ test('close the preview once done looking at it', async ({ mount }) => {
         component.getByRole('button', { name: 'Preview', expanded: false }),
     ).toBeVisible();
 });
+
+test('tell me when the ticket cannot be previewed', async ({ mount, page }) => {
+    await page.route('**/ticket.pdf', (route) => route.abort());
+
+    const component = await mount(<App />, '/');
+    await component.getByRole('button', { name: 'Preview' }).click();
+
+    await expect(
+        component.getByText(
+            'We could not load your ticket. Try downloading it instead.',
+        ),
+    ).toBeVisible();
+
+    await expect(
+        component.getByRole('link', { name: 'Download' }),
+    ).toBeVisible();
+});
