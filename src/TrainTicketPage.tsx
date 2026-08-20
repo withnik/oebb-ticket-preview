@@ -1,5 +1,10 @@
-import { useState } from 'react';
-import { TicketPreview } from './TicketPreview';
+import { lazy, Suspense, useState } from 'react';
+
+const TicketPreview = lazy(() =>
+    import('./TicketPreview').then(({ TicketPreview }) => ({
+        default: TicketPreview,
+    })),
+);
 
 export const TrainTicketPage = () => {
     const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -67,7 +72,17 @@ export const TrainTicketPage = () => {
                             </svg>
                         </button>
                     </div>
-                    {isPreviewOpen ? <TicketPreview /> : null}
+                    {isPreviewOpen ? (
+                        <Suspense
+                            fallback={
+                                <p className="mt-5 p-6 text-[#222]">
+                                    Loading preview…
+                                </p>
+                            }
+                        >
+                            <TicketPreview />
+                        </Suspense>
+                    ) : null}
                 </div>
             </div>
         </main>
