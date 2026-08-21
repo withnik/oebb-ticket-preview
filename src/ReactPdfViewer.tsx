@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import workerSource from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import type { PdfViewer } from './PdfViewer.ts';
@@ -9,9 +10,17 @@ import 'react-pdf/dist/Page/AnnotationLayer.css';
 pdfjs.GlobalWorkerOptions.workerSrc = workerSource;
 
 export const ReactPdfViewer: PdfViewer = ({ fileUrl }) => {
+    const [availableWidth, setAvailableWidth] = useState<number>();
+
+    const measure = useCallback((element: HTMLDivElement | null) => {
+        setAvailableWidth(element?.clientWidth);
+    }, []);
+
     return (
-        <Document file={fileUrl}>
-            <Page pageNumber={1} />
-        </Document>
+        <div ref={measure}>
+            <Document file={fileUrl}>
+                <Page pageNumber={1} width={availableWidth} />
+            </Document>
+        </div>
     );
 };

@@ -70,7 +70,9 @@ export const TrainTicketPage = () => {
                         </button>
                     </div>
                     {isPreviewOpen && (
-                        <ReactPdfViewer fileUrl={ticketFileUrl} />
+                        <div className="mt-5">
+                            <ReactPdfViewer fileUrl={ticketFileUrl} />
+                        </div>
                     )}
                 </div>
             </div>
