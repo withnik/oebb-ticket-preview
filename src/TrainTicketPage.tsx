@@ -1,4 +1,11 @@
+import { useState } from 'react';
+import { ReactPdfViewer } from './ReactPdfViewer.tsx';
+
+const ticketFileUrl = '/ticket.pdf';
+
 export const TrainTicketPage = () => {
+    const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+
     return (
         <main className="min-h-screen bg-gray-100 flex items-center justify-center">
             <div className="bg-white max-w-[600px] w-full min-h-[600px] rounded-lg shadow">
@@ -27,7 +34,7 @@ export const TrainTicketPage = () => {
                     </dl>
                     <div className="mt-5 flex items-center gap-3">
                         <a
-                            href="/ticket.pdf"
+                            href={ticketFileUrl}
                             download="ticket.pdf"
                             aria-label="Download"
                             title="Download"
@@ -47,6 +54,7 @@ export const TrainTicketPage = () => {
                             type="button"
                             aria-label="Preview"
                             title="Preview"
+                            onClick={() => setIsPreviewOpen(true)}
                             className="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white p-3 text-gray-500 shadow-sm hover:bg-gray-50 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2"
                         >
                             <svg
@@ -60,6 +68,9 @@ export const TrainTicketPage = () => {
                             </svg>
                         </button>
                     </div>
+                    {isPreviewOpen && (
+                        <ReactPdfViewer fileUrl={ticketFileUrl} />
+                    )}
                 </div>
             </div>
         </main>

@@ -1,5 +1,6 @@
 import { Document, Page, pdfjs } from 'react-pdf';
 import workerSource from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import type { PdfViewer } from './PdfViewer.ts';
 import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 
@@ -7,11 +8,7 @@ import 'react-pdf/dist/Page/AnnotationLayer.css';
 // browser resolves against the page URL and fails to find.
 pdfjs.GlobalWorkerOptions.workerSrc = workerSource;
 
-type ReactPdfViewerProps = {
-    fileUrl: string;
-};
-
-export const ReactPdfViewer = ({ fileUrl }: ReactPdfViewerProps) => {
+export const ReactPdfViewer: PdfViewer = ({ fileUrl }) => {
     return (
         <Document file={fileUrl}>
             <Page pageNumber={1} />
