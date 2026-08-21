@@ -18,3 +18,15 @@ test('renders the ticket document at the width available to it', async ({
 
     expect(document?.width).toBeCloseTo(available?.width ?? 0, 0);
 });
+
+test('explains when the ticket document cannot be displayed', async ({
+    mount,
+}) => {
+    const component = await mount(<ReactPdfViewer fileUrl="/missing.pdf" />);
+
+    await expect(
+        component.getByText(
+            'Could not display the ticket. Try downloading it instead.',
+        ),
+    ).toBeVisible();
+});

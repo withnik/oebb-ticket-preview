@@ -18,7 +18,11 @@ export const ReactPdfViewer: PdfViewer = ({ fileUrl }) => {
 
     return (
         <div ref={measure}>
-            <Document file={fileUrl}>
+            <Document
+                file={fileUrl}
+                loading="Loading the ticket…"
+                error="Could not display the ticket. Try downloading it instead."
+            >
                 <Page pageNumber={1} width={availableWidth} />
             </Document>
         </div>
