@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 
+// code splitting here
 const TicketPreview = lazy(() =>
     import('./TicketPreview').then(({ TicketPreview }) => ({
         default: TicketPreview,
