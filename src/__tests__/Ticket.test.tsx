@@ -20,3 +20,13 @@ test('see ticket details', async ({ mount }) => {
         component.getByRole('link', { name: 'Download' }),
     ).toHaveAttribute('download', 'ticket.pdf');
 });
+
+test('offers to preview the ticket without downloading it', async ({
+    mount,
+}) => {
+    const component = await mount(<App />, '/');
+
+    await expect(
+        component.getByRole('button', { name: 'Preview' }),
+    ).toBeVisible();
+});
