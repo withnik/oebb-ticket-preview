@@ -1,4 +1,15 @@
+import { lazy, Suspense, useState } from 'react';
+
+// code splitting here
+const TicketPreview = lazy(() =>
+    import('./TicketPreview').then(({ TicketPreview }) => ({
+        default: TicketPreview,
+    })),
+);
+
 export const TrainTicketPage = () => {
+    const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+
     return (
         <main className="min-h-screen bg-gray-100 flex items-center justify-center">
             <div className="bg-white max-w-[600px] w-full min-h-[600px] rounded-lg shadow">
@@ -43,7 +54,36 @@ export const TrainTicketPage = () => {
                                 <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" />
                             </svg>
                         </a>
+                        <button
+                            type="button"
+                            onClick={() => setIsPreviewOpen(!isPreviewOpen)}
+                            aria-expanded={isPreviewOpen}
+                            aria-label="Preview"
+                            title="Preview"
+                            className="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white p-3 text-gray-500 shadow-sm hover:bg-gray-50 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                className="h-6 w-6"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 5c-5 0-9 4.5-9 7s4 7 9 7 9-4.5 9-7-4-7-9-7zm0 11a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" />
+                            </svg>
+                        </button>
                     </div>
+                    {isPreviewOpen ? (
+                        <Suspense
+                            fallback={
+                                <p className="mt-5 p-6 text-[#222]">
+                                    Loading preview…
+                                </p>
+                            }
+                        >
+                            <TicketPreview />
+                        </Suspense>
+                    ) : null}
                 </div>
             </div>
         </main>
