@@ -21,3 +21,13 @@ test('hides the ticket document when preview is chosen again', async ({
 
     await expect(component.getByText('EURegio Ticket Slovakia')).toBeHidden();
 });
+
+test('announces whether the ticket document is showing', async ({ mount }) => {
+    const component = await mount(<App />, '/');
+    const preview = component.getByRole('button', { name: 'Preview' });
+    await expect(preview).toHaveAttribute('aria-expanded', 'false');
+
+    await preview.click();
+
+    await expect(preview).toHaveAttribute('aria-expanded', 'true');
+});
